@@ -1,0 +1,5 @@
+server:
+  port: 8567
+spring:
+  application:
+    name: stellart-java
