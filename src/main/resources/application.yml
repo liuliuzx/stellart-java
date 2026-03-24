@@ -3,3 +3,30 @@ server:
 spring:
   application:
     name: stellart-java
+
+stellart:
+  ai:
+    image:
+      # Map<String, ProviderConfig>：键为厂商 id，供策略中 getProviders().get("aliyun") 等使用
+      providers:
+        aliyun:
+          base-url: "https://dashscope.aliyuncs.com/api/v1"
+          api-key: "your-aliyun-key"
+          models:
+            wanx-v1:
+              api-model: wanx-v1
+              default-size: "1024*1024"
+              default-n: 1
+            wanx2.1-t2i-turbo:
+              api-model: wanx2.1-t2i-turbo
+              default-size: "1328*1328"
+              default-n: 1
+        zhipu:
+          base-url: "https://open.bigmodel.cn/api/paas/v4"
+          api-key: "your-zhipu-key"
+          models:
+            cogview-3-flash:
+              api-model: cogview-3-flash
+              default-size: "1024*1024"
+            cogview-3-plus:
+              api-model: cogview-3-plus
