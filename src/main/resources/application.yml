@@ -21,6 +21,11 @@ stellart:
               api-model: wanx2.1-t2i-turbo
               default-size: "1328*1328"
               default-n: 1
+            # 千问 Qwen-Image：与万相不同接口，代码按 api-model 前缀 qwen-image 自动走 multimodal-generation
+            qwen-image-2.0-pro:
+              api-model: qwen-image-2.0-pro
+              default-size: "2048*2048"
+              default-n: 1
         zhipu:
           base-url: "https://open.bigmodel.cn/api/paas/v4"
           api-key: "your-zhipu-key"
