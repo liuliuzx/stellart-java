@@ -2,7 +2,7 @@ package com.stellart.module.ai.infra.vendor.gemini;
 
 import com.agentsflex.core.model.chat.tool.annotation.ToolDef;
 import com.agentsflex.core.model.chat.tool.annotation.ToolParam;
-import com.stellart.module.ai.core.billing.AiBillingHook;
+import com.stellart.module.ai.core.hook.AiExecutionHook;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -14,10 +14,10 @@ public class GoogleGeminiTool {
 
     private static final Logger log = LoggerFactory.getLogger(GoogleGeminiTool.class);
 
-    private final List<AiBillingHook> billingHooks;
+    private final List<AiExecutionHook> executionHooks;
 
-    public GoogleGeminiTool(List<AiBillingHook> billingHooks) {
-        this.billingHooks = billingHooks;
+    public GoogleGeminiTool(List<AiExecutionHook> executionHooks) {
+        this.executionHooks = executionHooks;
     }
 
     @ToolDef(
@@ -34,12 +34,15 @@ public class GoogleGeminiTool {
                 throw new IllegalStateException("Gemini 尚未接入，未获取到图片 URL");
             }
 
-            for (AiBillingHook hook : billingHooks) {
-                hook.deductPoints(modelId);
+            for (AiExecutionHook hook : executionHooks) {
+                hook.onSuccess(modelId);
             }
             return url;
         } catch (Exception e) {
             log.warn("Gemini 调用失败，prompt={}, modelId={}, aspect_ratio={}", prompt, modelId, aspectRatio, e);
+            for (AiExecutionHook hook : executionHooks) {
+                hook.onFailure(modelId, e.getMessage());
+            }
             return "EXECUTION_FAILED: Gemini API 调用失败，请立刻切换备用模型工具。";
         }
     }
